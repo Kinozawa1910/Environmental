@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hiện Trạng Ô Nhiễm Môi Trường - Khoa Lé</title>
+    <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: rgb(17, 24, 39);
+            background-image: url('anh.png'); 
+            background-size: cover; 
+            background-position: center; 
+            background-repeat: no-repeat; 
+            background-attachment: fixed; 
+            color: rgb(229, 231, 235);
+            margin: 0px;
+            line-height: 28px;
+            overflow-x: hidden;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 0px 20px;
+        }
+
+        .menu {
+            height: 100%;
+            position: fixed;
+            left: 0px;
+            top: 0px;
+            width: 260px;
+            padding-top: 80px;
+            background-color: rgba(17, 24, 39, 0.98); 
+            backdrop-filter: blur(10px);
+            transition: 400ms;
+            transform: translateX(-260px);
+            z-index: 2000;
+            border-right: 1px solid rgba(52, 211, 153, 0.3);
+        }
+
+        .logo-sidebar {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .logo-sidebar img {
+            max-width: 80px;
+            border-radius: 40px;
+            border: 2px solid rgb(52, 211, 153);
+        }
+
+        .menu ul {
+            padding: 0px;
+            list-style: none;
+        }
+
+        .menu ul li a {
+            display: block;
+            color: rgb(255, 255, 255);
+            padding: 18px 25px;
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 300ms;
+        }
+
+        .menu ul li a:hover {
+            background-color: rgba(52, 211, 153, 0.15);
+            color: rgb(52, 211, 153);
+        }
+
+        #open { display: none; }
+        .open-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 2100;
+            cursor: pointer;
+            background-color: rgb(52, 211, 153);
+            color: rgb(17, 24, 39);
+            padding: 10px 15px;
+            border-radius: 5px;
+            transition: 400ms;
+        }
+
+        #open:checked ~ .menu {
+            transform: translateX(0px);
+        }
+        #open:checked ~ .open-btn {
+            left: 275px;
+            background-color: rgb(239, 68, 68);
+            color: rgb(255, 255, 255);
+        }
+
+        .main-header {
+            padding: 25px 0px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: 900;
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            letter-spacing: 1px;
+            padding-right: 10px;
+        }
+
+        .text-warning { color: rgb(52, 211, 153); }
+
+        .hero-banner {
+            text-align: center;
+            padding: 80px 20px;
+            background-color: rgba(31, 41, 55, 0.8); 
+            border-radius: 20px;
+            margin: 20px 0px;
+        }
+
+        .hero-title {
+            font-size: 42px;
+            line-height: 52px;
+            margin-bottom: 20px;
+            font-weight: 800;
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 28px;
+                line-height: 36px;
+            }
+            .logo-text { font-size: 20px; }
+        }
+
+        .section-title {
+            font-size: 28px;
+            border-bottom: 3px solid rgb(52, 211, 153);
+            display: inline-block;
+            margin-bottom: 30px;
+            padding-bottom: 5px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background-color: rgb(31, 41, 55);
+            padding: 30px;
+            border-radius: 15px;
+            text-decoration: none;
+            color: inherit;
+            transition: 300ms;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: rgb(52, 211, 153);
+        }
+
+        .page-content {
+            display: none;
+            animation: fadeIn 500ms ease;
+        }
+
+        #home { display: block; }
+        .page-content:target { display: block; }
+        #home:not(:target) { display: none; }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0px); }
+        }
+
+        .article-card {
+            background-color: rgba(31, 41, 55, 0.95);
+            padding: 40px;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 50px;
+            border-top: 1px solid rgb(55, 65, 81);
+            color: rgb(156, 163, 175);
+            font-size: 14px;
+        }
+.article-img {
+    width: 100%;
+    max-width: 800px; 
+    height: auto;     
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 10px;
+}
+    </style>
+</head>
+<body>
+
+    <nav>
+        <input type="checkbox" id="open">
+        <label for="open" class="open-btn">
+            <i class="fas fa-bars"></i>
+        </label>
+        
+        <div class="menu">
+            <div class="logo-sidebar">
+                <h3 style="color: rgb(52, 211, 153); margin-top: 15px; font-size: 35px;">MỤC LỤC</h3>
+            </div>
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Trang Chủ</a></li>
+                <li><a href="#air"><i class="fas fa-wind"></i> Ô Nhiễm Không Khí</a></li>
+                <li><a href="#water"><i class="fas fa-tint"></i> Ô Nhiễm Nước</a></li>
+                <li><a href="#plastic"><i class="fas fa-recycle"></i> Rác Thải Nhựa</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="main-header">
+        <div class="main-container">
+            <a href="#home" class="logo-text">ECO <span class="text-warning">FRIENDLY</span></a>
+        </div>
+    </header>
+
+    <main class="main-container">
+        
+        <section id="home" class="page-content">
+            <div class="hero-banner">
+                <h1 class="hero-title">
+                    HIỆN TRẠNG MÔI TRƯỜNG <span class="text-warning">TOÀN CẦU</span>
+                </h1>
+                <p style="font-size: 18px; color: rgb(156, 163, 175); max-width: 700px; margin: 0 auto;">
+                    Dữ liệu tổng hợp về những thách thức môi trường cấp bách nhất hiện nay.
+                </p>
+            </div>
+
+            <h2 class="section-title">Vấn Đề Trọng Tâm</h2>
+            <div class="card-grid">
+                <a href="#air" class="card">
+                    <i class="fas fa-smog" style="font-size: 30px; color: rgb(52, 211, 153); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">1. Ô Nhiễm Không Khí</h3>
+                    <p style="font-size: 15px; color: rgb(156, 163, 175);">Vấn nạn môi trường gây ảnh hưởng cực kì tiêu cực cho sức khỏe hô hấp con người</p>
+                </a>
+                <a href="#water" class="card">
+                    <i class="fas fa-water" style="font-size: 30px; color: rgb(52, 211, 153); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">2. Ô Nhiễm Nước</h3>
+                    <p style="font-size: 15px; color: rgb(156, 163, 175);">Thực trạng khan hiếm nước sạch và ô nhiễm nguồn nước.</p>
+                </a>
+                <a href="#plastic" class="card">
+                    <i class="fas fa-box-open" style="font-size: 30px; color: rgb(52, 211, 153); margin-bottom: 20px;"></i>
+                    <h3 style="font-size: 20px; margin-bottom: 10px;">3. Rác Thải Nhựa</h3>
+                    <p style="font-size: 15px; color: rgb(156, 163, 175);">Vấn nạn vi nhựa và rác thải đại dương khó phân hủy.</p>
+                </a>
+            </div>
+        </section>
+
+        <section id="air" class="page-content">
+            <div class="article-card">
+                <h1 class="text-warning" style="font-size: 30px; margin-bottom: 20px;">Ô Nhiễm Không Khí</h1>
+                <img src="o_nhiem.webp" class="article-img">
+               <h2>-Nguyên nhân gây ô nhiễm không khí</h2>
+                <p style="margin-bottom: 20px;">Ô nhiễm không khí đến từ hai nguồn chính:Nguồn nhân tạo (Chủ yếu):Giao thông vận tải: Khí thải từ xe máy, ô tô (khói đen, CO, NO<sub>2</sub>).Hoạt động công nghiệp: Các nhà máy nhiệt điện, sản xuất xi măng, hóa chất giải phóng lượng lớn bụi và khí độc.Nông nghiệp: Đốt rơm rạ sau thu hoạch, sử dụng thuốc trừ sâu và phân hóa học.Sinh hoạt: Đốt than tổ ong, nấu nướng bằng củi, xử lý rác thải không đúng cách.Nguồn tự nhiên:Bụi từ sa mạc, cháy rừng tự nhiên, núi lửa phun trào hoặc quá trình phân hủy các hợp chất hữu cơ.</p>
+               <h2 style="font-size: 40x; margin-bottom: 20px;">-Hệ quả của ô nhiễm không khí</h2>
+<p style="font-size: 20px;">Ô nhiễm không khí không chỉ là câu chuyện về bầu trời mù mịt, mà nó còn để lại những hậu quả nặng nề:</p>
+ <h3>* Đối với sức khỏe con người</h3>
+<p style="font-size: 20px;">Bệnh đường hô hấp: Viêm phổi, hen suyễn, viêm phế quản mãn tính.<br>
+•Bệnh tim mạch: Tăng nguy cơ đột quỵ và nhồi máu cơ tim.<br>
+•Ung thư: WHO đã xếp bụi mịn vào nhóm tác nhân gây ung thư hàng đầu.<br>
+•Ảnh hưởng trẻ em: Làm chậm quá trình phát triển phổi và não bộ của trẻ.<br></p>
+<h3> * Đối với môi trường</h3>
+<p style="font-size: 20px;"> Biến đổi khí hậu: Hiệu ứng nhà kính làm trái đất nóng lên.<br>
++Mưa axit: Làm hỏng cây cối, mùa màng và ăn mòn các công trình xây dựng.<br>
++Suy giảm tầm nhìn: Hiện tượng sương mù quang hóa gây nguy hiểm cho giao thông.</p>
+<h3>* Giải pháp khắc phục</h3>
+<p style="font-size: 20px;"> •Cá nhân: Ưu tiên đi xe điện, phương tiện công cộng và hạn chế đốt rác, than tổ ong.<br>
+•Chính sách: Di dời nhà máy khỏi nội đô, tăng diện tích cây xanh và thắt chặt tiêu chuẩn khí thải.<br>
+•Công nghệ: Lắp đặt hệ thống lọc khí thải công nghiệp và theo dõi chỉ số AQI để chủ động bảo vệ sức khỏe.</p>
+                <a href="#home" style="color: rgb(52, 211, 153); text-decoration: none; font-weight: bold;">← QUAY LẠI</a>
+            </div>
+        </section>
+
+        <section id="water" class="page-content">
+            <div class="article-card">
+           <h1 class="text-warning" style="font-size: 30px; margin-bottom: 20px;">Ô Nhiễm Nước</h1>
+           <img src="onhiemnuoc.jpg" class="article-img">
+               <h2>-Nguyên nhân gây ô nhiễm nước</h2>
+                <p style="margin-bottom: 20px;">
+	•	Nước thải sinh hoạt, công nghiệp, y tế chưa xử lí<br>
+	•	Thuốc trừ sâu, phân bón hóa học từ nông nghiệp<br>
+	•	Rác thải đổ trực tiếp xuống sông, hồ, biển</p>
+               <h2 style="font-size: 40x; margin-bottom: 20px;">-Hệ quả của ô nhiễm nước</h2>
+<p style="font-size: 20px;">Ô nhiễm nước không chỉ là câu chuyện về nguồn nước dơ bẩn, mà nó còn để lại những hậu quả nặng nề:</p>
+ <h3>* Đối với sức khỏe con người</h3>
+<p style="font-size: 20px;">•	Gây bệnh đường ruột, da liễu, ngộ độc<br>
+	•	Tích tụ kim loại nặng, tăng nguy cơ ung thư.<br></p>
+<h3> * Đối với môi trường</h3>
+<p style="font-size: 20px;"> •	Làm suy giảm hệ sinh thái nước<br>
+	•	Gây chết cá, tảo nở hoa, mất cân bằng sinh học<br>
+</p>
+<h3>* Giải pháp khắc phục</h3>
+<p style="font-size: 20px;"> •	Xử lí nước thải trước khi xả ra môi trường<br>
+	•	Hạn chế hóa chất nông nghiệp<br>
+	•	Nâng cao ý thức bảo vệ nguồn nước</p>
+                <a href="#home" style="color: rgb(52, 211, 153); text-decoration: none; font-weight: bold;">← QUAY LẠI</a>
+            </div>
+        </section>
+
+        <section id="plastic" class="page-content">
+            <div class="article-card">
+                         <h1 class="text-warning" style="font-size: 30px; margin-bottom: 20px;">Rác thải nhựa</h1>
+                         <img src="onhiemnhua.jpg" class="article-img">
+               <h2>-Nguyên nhân gây ô nhiễm rác thải nhựa</h2>
+                <p style="margin-bottom: 20px;">
+		•	Lạm dụng đồ nhựa dùng một lần<br>
+	•	Thiếu phân loại và tái chế rác<br>
+	•	Ý thức bảo vệ môi trường còn thấp</p>
+               <h2 style="font-size: 40x; margin-bottom: 20px;">-Hệ quả của ô nhiễm nước</h2>
+<p style="font-size: 20px;">Ô nhiễm rác thải không chỉ là câu chuyện về môi trường đầy nhựa, mà nó còn để lại những hậu quả nặng nề:</p>
+ <h3>* Đối với sức khỏe con người</h3>
+<p style="font-size: 20px;">	•	Vi nhựa xâm nhập cơ thể qua thức ăn, nước uống<br>
+	•	Gây rối loạn nội tiết, ảnh hưởng lâu dài đến sức khỏe</p>
+<h3> * Đối với môi trường</h3>
+<p style="font-size: 20px;"> •	Tồn tại hàng trăm năm, khó phân hủy<br>
+	•	Gây chết sinh vật biển, ô nhiễm đất và nước<br>
+</p>
+<h3>* Giải pháp khắc phục</h3>
+<p style="font-size: 20px;"> •	Giảm sử dụng, tái sử dụng, tái chế nhựa<br>
+	•	Dùng vật liệu thân thiện với môi trường<br>
+	•	Tuyên truyền, giáo dục và siết chặt quản lí rác thải<br>
+</p>
+                <a href="#home" style="color: rgb(52, 211, 153); text-decoration: none; font-weight: bold;">← QUAY LẠI</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        &copy; 2026 12A4 Group 5+6  Project. Nội dung được tổng hợp vì mục đích giáo dục môi trường.
+    </footer>
+
+</body>
+</html>
